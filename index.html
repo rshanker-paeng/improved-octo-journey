@@ -2,105 +2,377 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stylumen: apps you write in, and keep</title>
-<meta name="description" content="Stylumen makes pay-once productivity apps for iPad, Mac and iPhone, built around writing with Apple Pencil. No subscriptions, no account, no AI required.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stylumen: plan it, map it, make it</title>
+<meta name="description" content="Stylumen makes pen-first apps for iPad, Mac and iPhone: ChronoPaper for planning, ThoughtArc for mind maps, InkStave for writing, drawing and music. Pay once, no account, no AI required.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- Icon sprite: gradients and 3D symbols used across the page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-chrono" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c93ff"/><stop offset="1" stop-color="#2b3fb8"/></linearGradient>
+    <linearGradient id="g-chrono-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3fb0"/><stop offset="1" stop-color="#17246e"/></linearGradient>
+    <linearGradient id="g-thought" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39e3c4"/><stop offset="1" stop-color="#0e7c8a"/></linearGradient>
+    <linearGradient id="g-ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a97bff"/><stop offset="1" stop-color="#ff7e8e"/></linearGradient>
+    <linearGradient id="g-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f09a1a"/></linearGradient>
+    <linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f3d6a2"/></linearGradient>
+    <linearGradient id="g-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6470b8"/><stop offset="1" stop-color="#262e66"/></linearGradient>
+    <linearGradient id="g-mark" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6a84ff"/><stop offset=".55" stop-color="#a97bff"/><stop offset="1" stop-color="#f2a93b"/></linearGradient>
+    <radialGradient id="r-teal" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#b6fbec"/><stop offset=".5" stop-color="#19c3a6"/><stop offset="1" stop-color="#0a6670"/></radialGradient>
+    <radialGradient id="r-amber" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff1c8"/><stop offset=".5" stop-color="#ffc25c"/><stop offset="1" stop-color="#c97d10"/></radialGradient>
+    <radialGradient id="r-violet" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ebe0ff"/><stop offset=".5" stop-color="#a97bff"/><stop offset="1" stop-color="#5a2fc2"/></radialGradient>
+    <radialGradient id="r-indigo" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#dde3ff"/><stop offset=".5" stop-color="#6a84ff"/><stop offset="1" stop-color="#2335a0"/></radialGradient>
+    <radialGradient id="r-coral" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffe0e5"/><stop offset=".5" stop-color="#ff7e8e"/><stop offset="1" stop-color="#cc4560"/></radialGradient>
+  </defs>
+
+  <!-- ChronoPaper: a planner block with rings, priorities and a tick -->
+  <symbol id="i-chrono" viewBox="0 0 120 120">
+    <ellipse cx="62" cy="108" rx="36" ry="6" fill="#151a30" opacity=".13"/>
+    <path d="M90 30 L100 22 V90 L90 100 Z" fill="url(#g-chrono-side)"/>
+    <path d="M22 30 L32 22 H100 L90 30 Z" fill="#b8c4ff"/>
+    <rect x="22" y="30" width="68" height="70" rx="8" fill="url(#g-chrono)"/>
+    <path d="M30 30 H82 A8 8 0 0 1 90 38 V46 H22 V38 A8 8 0 0 1 30 30 Z" fill="#17246e" opacity=".35"/>
+    <rect x="36" y="20" width="7" height="18" rx="3.5" fill="#eef1ff"/>
+    <rect x="69" y="20" width="7" height="18" rx="3.5" fill="#eef1ff"/>
+    <rect x="32" y="56" width="28" height="6" rx="3" fill="#fff" opacity=".92"/>
+    <rect x="32" y="69" width="36" height="6" rx="3" fill="#fff" opacity=".6"/>
+    <rect x="32" y="82" width="20" height="6" rx="3" fill="#fff" opacity=".6"/>
+    <circle cx="75" cy="59" r="7" fill="url(#g-amber)"/>
+    <path d="M60 88 l6 6 l13 -15" stroke="#ffd27a" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- ThoughtArc: glossy idea spheres joined by arcs -->
+  <symbol id="i-thought" viewBox="0 0 120 120">
+    <ellipse cx="62" cy="109" rx="40" ry="6" fill="#151a30" opacity=".13"/>
+    <g stroke="#0e7c8a" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M48 60 Q66 34 94 30"/><path d="M48 62 Q76 64 98 78"/><path d="M46 66 Q46 94 70 100"/>
+    </g>
+    <circle cx="46" cy="62" r="21" fill="url(#r-teal)"/>
+    <circle cx="95" cy="30" r="11" fill="url(#r-amber)"/>
+    <circle cx="99" cy="78" r="10" fill="url(#r-indigo)"/>
+    <circle cx="71" cy="100" r="8" fill="url(#r-violet)"/>
+  </symbol>
+
+  <!-- InkStave: a fountain-pen nib over a music stave -->
+  <symbol id="i-ink" viewBox="0 0 120 120">
+    <ellipse cx="62" cy="110" rx="34" ry="5" fill="#151a30" opacity=".13"/>
+    <g stroke="#c9b8ff" stroke-width="2.5"><path d="M10 50 H110"/><path d="M10 59 H110"/><path d="M10 68 H110"/><path d="M10 77 H110"/><path d="M10 86 H110"/></g>
+    <ellipse cx="24" cy="82" rx="7" ry="5.5" transform="rotate(-20 24 82)" fill="url(#r-violet)"/>
+    <path d="M30.5 80 V54" stroke="#5a2fc2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M98 12 L112 26 L68 90 L46 98 L54 76 Z" fill="url(#g-ink)"/>
+    <path d="M98 12 L105 19 L61 83 L54 76 Z" fill="#fff" opacity=".3"/>
+    <path d="M51 93 L79 56" stroke="#3b1e80" stroke-width="2.5" opacity=".55" stroke-linecap="round"/>
+    <circle cx="80" cy="54" r="4.5" fill="#3b1e80" opacity=".55"/>
+    <circle cx="47" cy="97" r="7" fill="url(#r-amber)"/>
+  </symbol>
+
+  <!-- Students: a mortarboard with a tassel -->
+  <symbol id="i-student" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="34" ry="5" fill="#151a30" opacity=".13"/>
+    <path d="M34 58 V80 C34 92 86 92 86 80 V58 Z" fill="url(#g-slate)"/>
+    <path d="M12 46 L60 66 V72 L12 52 Z" fill="#17246e"/>
+    <path d="M60 66 L108 46 V52 L60 72 Z" fill="#2a3fb0"/>
+    <path d="M60 26 L108 46 L60 66 L12 46 Z" fill="url(#g-chrono)"/>
+    <path d="M60 26 L108 46 L60 40 L12 46 Z" fill="#fff" opacity=".22"/>
+    <path d="M60 46 L94 58 V84" stroke="#f09a1a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="94" cy="88" r="6.5" fill="url(#r-amber)"/>
+  </symbol>
+
+  <!-- Professionals: a briefcase -->
+  <symbol id="i-pro" viewBox="0 0 120 120">
+    <ellipse cx="62" cy="108" rx="38" ry="5" fill="#151a30" opacity=".13"/>
+    <path d="M46 42 V32 Q46 25 53 25 H69 Q76 25 76 32 V42" stroke="#0e7c8a" stroke-width="6" fill="none"/>
+    <path d="M96 44 L104 38 V88 L96 96 Z" fill="#0a6670"/>
+    <path d="M20 44 L28 38 H104 L96 44 Z" fill="#9af0dd"/>
+    <rect x="20" y="44" width="76" height="52" rx="10" fill="url(#g-thought)"/>
+    <rect x="20" y="62" width="76" height="6" fill="#0a6670" opacity=".45"/>
+    <rect x="50" y="57" width="16" height="15" rx="4" fill="url(#g-amber)"/>
+  </symbol>
+
+  <!-- Planner lovers: an open ring-bound planner -->
+  <symbol id="i-planner" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="44" ry="5" fill="#151a30" opacity=".13"/>
+    <path d="M12 34 Q36 26 58 34 V98 Q36 90 12 98 Z" fill="url(#g-paper)"/>
+    <path d="M62 34 Q84 26 108 34 V98 Q84 90 62 98 Z" fill="url(#g-paper)"/>
+    <path d="M62 34 Q84 26 108 34 V40 Q84 32 62 40 Z" fill="#f09a1a" opacity=".55"/>
+    <g stroke="#c98a2b" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M20 50 H50"/><path d="M20 61 H44"/><path d="M20 72 H50"/><path d="M20 83 H40"/></g>
+    <g stroke="#2b3fb8" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 54 l4 4 l8 -9"/><path d="M70 70 l4 4 l8 -9"/></g>
+    <g stroke="#8a6a3a" stroke-width="3" stroke-linecap="round"><path d="M88 55 H100"/><path d="M88 71 H98"/><path d="M72 86 H98"/></g>
+    <rect x="56" y="30" width="8" height="70" rx="3" fill="url(#g-slate)"/>
+    <g fill="#eef1ff" stroke="#262e66" stroke-width="2"><circle cx="60" cy="44" r="4.5"/><circle cx="60" cy="62" r="4.5"/><circle cx="60" cy="80" r="4.5"/></g>
+  </symbol>
+
+  <!-- Creatives: a paint palette with a brush -->
+  <symbol id="i-creative" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="40" ry="5" fill="#151a30" opacity=".13"/>
+    <path d="M60 20 C33 20 14 39 14 62 C14 85 33 100 54 100 C63 100 65 93 61 87 C57 81 61 75 69 75 H81 C96 75 106 66 106 54 C106 35 86 20 60 20 Z" fill="url(#g-ink)"/>
+    <ellipse cx="54" cy="36" rx="28" ry="9" fill="#fff" opacity=".2"/>
+    <circle cx="36" cy="52" r="8" fill="url(#r-amber)"/>
+    <circle cx="56" cy="38" r="7" fill="url(#r-teal)"/>
+    <circle cx="80" cy="42" r="7" fill="url(#r-indigo)"/>
+    <circle cx="34" cy="76" r="7" fill="url(#r-coral)"/>
+    <path d="M72 100 L104 68" stroke="#f6e7c8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M104 68 L110 62" stroke="#f09a1a" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- Pay once: a stack of coins -->
+  <symbol id="i-coins" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="104" rx="36" ry="6" fill="#000" opacity=".2"/>
+    <g><ellipse cx="60" cy="90" rx="30" ry="10" fill="#b8700c"/><rect x="30" y="80" width="60" height="10" fill="#d98a12"/><ellipse cx="60" cy="80" rx="30" ry="10" fill="url(#g-amber)"/></g>
+    <g><ellipse cx="60" cy="72" rx="30" ry="10" fill="#b8700c"/><rect x="30" y="62" width="60" height="10" fill="#d98a12"/><ellipse cx="60" cy="62" rx="30" ry="10" fill="url(#g-amber)"/></g>
+    <g><ellipse cx="60" cy="54" rx="30" ry="10" fill="#b8700c"/><rect x="30" y="44" width="60" height="10" fill="#d98a12"/><ellipse cx="60" cy="44" rx="30" ry="10" fill="url(#g-amber)"/><ellipse cx="60" cy="44" rx="18" ry="5.5" fill="none" stroke="#fff3cf" stroke-width="2.5"/></g>
+  </symbol>
+
+  <!-- No AI required: a pencil, written by you -->
+  <symbol id="i-pencil" viewBox="0 0 120 120">
+    <ellipse cx="62" cy="108" rx="36" ry="5" fill="#000" opacity=".2"/>
+    <path d="M28 86 L84 30 L98 44 L42 100 Z" fill="url(#g-chrono)"/>
+    <path d="M28 86 L84 30 L91 37 L35 93 Z" fill="#fff" opacity=".28"/>
+    <path d="M84 30 L92 22 L106 36 L98 44 Z" fill="url(#r-coral)"/>
+    <path d="M28 86 L42 100 L18 110 Z" fill="#f6d9a6"/>
+    <path d="M22 104 L18 110 L25 107 Z" fill="#151a30"/>
+    <circle cx="16" cy="112" r="6" fill="url(#r-amber)"/>
+  </symbol>
+
+  <!-- No account: an open padlock -->
+  <symbol id="i-unlock" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="34" ry="5" fill="#000" opacity=".2"/>
+    <path d="M44 54 V38 Q44 22 61 22 Q78 22 78 38 V42" stroke="#d6dcef" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M90 56 L98 50 V94 L90 100 Z" fill="#0a6670"/>
+    <path d="M30 56 L38 50 H98 L90 56 Z" fill="#9af0dd"/>
+    <rect x="30" y="56" width="60" height="44" rx="10" fill="url(#g-thought)"/>
+    <circle cx="60" cy="74" r="6.5" fill="#0a6670"/>
+    <rect x="57" y="76" width="6" height="13" rx="3" fill="#0a6670"/>
+  </symbol>
+
+  <!-- Yours to keep: a shield with a tick -->
+  <symbol id="i-shield" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="110" rx="30" ry="5" fill="#000" opacity=".2"/>
+    <path d="M60 16 L96 29 V58 C96 81 80 96 60 105 C40 96 24 81 24 58 V29 Z" fill="url(#g-ink)"/>
+    <path d="M60 16 L96 29 V58 C96 81 80 96 60 105 Z" fill="#3b1e80" opacity=".3"/>
+    <path d="M60 16 L24 29 V44 L60 31 Z" fill="#fff" opacity=".3"/>
+    <path d="M44 60 L56 72 L78 48" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="94" cy="26" r="8" fill="url(#r-amber)"/>
+  </symbol>
+
+  <symbol id="i-tick" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="11" fill="url(#g-thought)"/>
+    <path d="M7 12.5 l3 3 l7 -7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-mark" viewBox="0 0 40 40">
+    <path d="M5 30 C11 30 13 15 21 15 C26 15 25 23 21 23 C17 23 17 11 31 8" fill="none" stroke="url(#g-mark)" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="33" cy="7" r="4" fill="url(#r-amber)"/>
+  </symbol>
+</svg>
+
 <div class="wrap">
   <header class="site-head">
-    <a class="wordmark" href="index.html" aria-label="Stylumen home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24c5 0 7-12 13-12 4 0 3 6 0 6s-3-9 8-12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="26.5" cy="5.6" r="2.6" fill="#e3a034"/></svg>
-      Stylumen
-    </a>
+    <a class="wordmark" href="index.html" aria-label="Stylumen home"><svg aria-hidden="true"><use href="#i-mark"/></svg>Stylumen</a>
     <nav class="site-nav" aria-label="Main">
       <a href="#apps">Apps</a>
-      <a href="#name">About</a>
+      <a href="#who">Who it's for</a>
+      <a href="#why">Why Stylumen</a>
       <a href="support.html">Support</a>
+      <a class="btn btn-primary btn-sm" href="#who">Find your app</a>
     </nav>
   </header>
 
   <main>
-    <div class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div>
-        <h1>Apps you write in, and keep.</h1>
-        <p>Stylumen makes productivity apps for iPad and Mac that start with a pen. Write, plan and think the way you would on paper, then keep it all, on your own devices. Pay once. No account. No AI required.</p>
-        <a class="button" href="#apps">See the apps</a>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>Pen-first apps for iPad and Mac</span>
+        <h1 id="hero-title"><span class="w-plan">Plan it.</span><span class="w-map">Map it.</span><span class="w-make">Make it.</span></h1>
+        <p class="lede">A day planner, a mind-mapper and a creative studio, built around Apple Pencil and your own two hands. Buy once, keep it for good.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#who">Find your app</a>
+          <a class="btn btn-ghost" href="#apps">See all three</a>
+        </div>
+        <ul class="promises">
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Pay once</li>
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg>No account</li>
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg>No AI required</li>
+          <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Works offline</li>
+        </ul>
       </div>
-      <svg class="stroke" viewBox="0 0 600 380" role="img" aria-label="A single pen stroke that turns into a point of light">
-        <defs>
-          <linearGradient id="ink-to-light" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="currentColor"/>
-            <stop offset="0.62" stop-color="currentColor"/>
-            <stop offset="1" stop-color="#e3a034"/>
-          </linearGradient>
-          <filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="14"/></filter>
-        </defs>
-        <path class="trail" d="M24 322 C 96 330, 150 268, 196 214 S 268 112, 318 128 S 352 214, 300 226 S 248 170, 318 132 S 470 70, 552 74"/>
-        <circle class="glow" cx="552" cy="74" r="44" filter="url(#soft)"/>
-        <circle class="tip" cx="552" cy="74" r="7"/>
-      </svg>
-    </div>
 
-    <section id="apps" aria-labelledby="apps-title">
-      <h2 id="apps-title">The apps</h2>
-      <p class="lede">Three apps so far, each built around one kind of work you'd once have done on paper.</p>
-      <ul class="apps">
-        <li class="app">
-          <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="12" y="8" width="40" height="48" rx="4"/><path d="M20 22h16M20 30h24M20 38h24M20 46h14"/><circle cx="44" cy="18" r="4.5" stroke="#e3a034"/></svg>
-          <div>
-            <h3>ChronoPaper</h3>
-            <p class="tagline">A day planner you write in.</p>
+      <div class="scene" role="img" aria-label="An iPad showing a ChronoPaper day page with prioritised tasks and appointments, beside a ThoughtArc mind map and an InkStave score">
+        <div class="tablet" aria-hidden="true">
+          <div class="screen">
+            <div class="screen-head">Tuesday <small>1 December</small></div>
+            <div class="day">
+              <div>
+                <ul class="tasks">
+                  <li class="a"><b>A1</b><span>Finish the pitch deck</span></li>
+                  <li class="a done"><b>A2</b><span>Essay outline</span></li>
+                  <li class="b"><b>B1</b><span>Book flights</span></li>
+                  <li class="c"><b>C1</b><span>Sketch chapter 3</span></li>
+                </ul>
+                <svg class="ink-note" viewBox="0 0 200 40"><path d="M6 28 C20 8 30 30 42 18 S60 8 66 24 S88 30 96 14 S118 10 124 26 S150 34 160 16 S182 12 194 22"/></svg>
+              </div>
+              <ul class="appts">
+                <li><time>9:00</time>Team stand-up</li>
+                <li><time>13:30</time>Lecture: Design</li>
+                <li><time>18:00</time>Piano practice</li>
+              </ul>
+            </div>
           </div>
-          <div class="detail">
-            <p class="what">A dated page for every day, with A, B and C priorities, your real calendar and reminders on the page, and goals that link to the tasks that move them.</p>
-            <p class="where">For iPad and Mac, with your day on iPhone. Coming in 2027.</p>
-          </div>
-        </li>
-        <li class="app">
-          <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="32" r="7"/><circle cx="50" cy="14" r="4.5"/><circle cx="52" cy="34" r="4.5"/><circle cx="46" cy="52" r="4.5" stroke="#e3a034"/><path d="M29 30c7-8 12-12 17-14M29 33c8 0 13 1 18 1M28 36c5 7 9 11 14 14"/></svg>
-          <div>
-            <h3>ThoughtArc</h3>
-            <p class="tagline">Order your thoughts.</p>
-          </div>
-          <div class="detail">
-            <p class="what">A mind map that keeps up with your typing, sketches with Apple Pencil, and starts from ready-made frameworks such as SWOT, OKRs and the Business Model Canvas. Works fully offline.</p>
-            <p class="where">For Mac and iPad.</p>
-          </div>
-        </li>
-        <li class="app">
-          <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20h44M10 27h44M10 34h44M10 41h44M10 48h44"/><path d="M14 50c8-4 10-28 20-30s6 22 18 18" stroke="#e3a034"/></svg>
-          <div>
-            <h3>InkStave</h3>
-            <p class="tagline">Write, draw and compose in one place.</p>
-          </div>
-          <div class="detail">
-            <p class="what">A creative studio where one project holds your story, your drawings and your music: chapters and scene cards, layered drawing with pressure-sensitive brushes, and engraved scores with playback. Everything saves as ordinary files you can open elsewhere.</p>
-            <p class="where">For iPad and Mac. In development.</p>
-          </div>
-        </li>
-      </ul>
+        </div>
+        <div class="float map" aria-hidden="true">
+          <svg viewBox="0 0 160 100"><g stroke="#0e7c8a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M80 50 Q100 22 132 20"/><path d="M80 50 Q110 60 136 74"/><path d="M80 50 Q56 20 28 22"/><path d="M80 50 Q50 76 26 78"/></g><circle cx="80" cy="50" r="17" fill="url(#r-teal)"/><circle cx="133" cy="20" r="9" fill="url(#r-amber)"/><circle cx="137" cy="75" r="9" fill="url(#r-indigo)"/><circle cx="27" cy="22" r="9" fill="url(#r-violet)"/><circle cx="25" cy="78" r="9" fill="url(#r-coral)"/></svg>
+        </div>
+        <div class="float score" aria-hidden="true">
+          <svg viewBox="0 0 170 80"><g stroke="#b9a6f5" stroke-width="1.6"><path d="M6 18 H164"/><path d="M6 28 H164"/><path d="M6 38 H164"/><path d="M6 48 H164"/><path d="M6 58 H164"/></g><g fill="#5a2fc2"><ellipse cx="36" cy="53" rx="6" ry="4.5" transform="rotate(-20 36 53)"/><ellipse cx="66" cy="43" rx="6" ry="4.5" transform="rotate(-20 66 43)"/><ellipse cx="96" cy="33" rx="6" ry="4.5" transform="rotate(-20 96 33)"/><ellipse cx="126" cy="38" rx="6" ry="4.5" transform="rotate(-20 126 38)"/></g><g stroke="#5a2fc2" stroke-width="2.2"><path d="M41.5 52 V24"/><path d="M71.5 42 V14"/><path d="M101.5 32 V8"/><path d="M131.5 37 V10"/></g><path d="M41.5 24 L71.5 14" stroke="#ff7e8e" stroke-width="5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pencil" aria-hidden="true"></div>
+      </div>
     </section>
 
-    <section aria-labelledby="ways-title">
-      <h2 id="ways-title">How we make them</h2>
-      <p class="lede">Productivity without the baggage: software that works for you, not the other way around.</p>
-      <ul class="principles">
-        <li><h3>Pay once</h3><p>Predictable prices and optional upgrades. No subscription traps.</p></li>
-        <li><h3>Works without AI</h3><p>Every feature works without AI services or the usage fees that come with them.</p></li>
-        <li><h3>Pen first, keyboard welcome</h3><p>Built around how people really work: Apple Pencil on iPad, typing at full speed on Mac.</p></li>
-        <li><h3>Yours to keep</h3><p>No account to create. Your work stays on your devices, synced only through your own iCloud.</p></li>
-      </ul>
+    <section class="section" id="who" aria-labelledby="who-title">
+      <div class="section-head">
+        <h2 id="who-title">Who are you?</h2>
+        <p>Pick the one that sounds most like you, and we'll show you where to start.</p>
+      </div>
+
+      <div class="persona-tabs" role="tablist" aria-label="Who the apps are for">
+        <button class="persona-tab" role="tab" id="tab-students" aria-controls="panel-students" aria-selected="true"><svg class="icon3d" aria-hidden="true"><use href="#i-student"/></svg>Students</button>
+        <button class="persona-tab" role="tab" id="tab-pros" aria-controls="panel-pros" aria-selected="false" tabindex="-1"><svg class="icon3d" aria-hidden="true"><use href="#i-pro"/></svg>Professionals</button>
+        <button class="persona-tab" role="tab" id="tab-planners" aria-controls="panel-planners" aria-selected="false" tabindex="-1"><svg class="icon3d" aria-hidden="true"><use href="#i-planner"/></svg>Paper-planner fans</button>
+        <button class="persona-tab" role="tab" id="tab-creatives" aria-controls="panel-creatives" aria-selected="false" tabindex="-1"><svg class="icon3d" aria-hidden="true"><use href="#i-creative"/></svg>Writers, artists and composers</button>
+      </div>
+
+      <div class="card persona" role="tabpanel" id="panel-students" aria-labelledby="tab-students">
+        <div class="persona-main">
+          <svg class="icon3d" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-student"/></svg>
+          <div>
+            <h3>Every class, deadline and idea in one place.</h3>
+            <p>Write lecture notes by hand, see what's due today, and map out an essay before you write a word.</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>A dated page for every day, with your timetable on it</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Handwriting you can search later</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>A lighter Student edition is on the way</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fits">
+          <h4>Start with</h4>
+          <a class="fit lift" href="#chronopaper"><svg class="icon3d" aria-hidden="true"><use href="#i-chrono"/></svg><span><strong>ChronoPaper</strong>Classes, assignments and notes on one page</span></a>
+          <a class="fit lift" href="#thoughtarc"><svg class="icon3d" aria-hidden="true"><use href="#i-thought"/></svg><span><strong>ThoughtArc</strong>Plan essays and revise topics as a map</span></a>
+        </div>
+      </div>
+
+      <div class="card persona" role="tabpanel" id="panel-pros" aria-labelledby="tab-pros" hidden>
+        <div class="persona-main">
+          <svg class="icon3d" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-pro"/></svg>
+          <div>
+            <h3>Run your day. Think in frameworks.</h3>
+            <p>Prioritise the work that matters with your real calendar on the page, then think a problem through on a canvas that keeps up.</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>A, B and C priorities, with tasks that carry forward</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>SWOT, OKRs and the Business Model Canvas, ready to fill in</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Export to PDF, images or Markdown for your team</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fits">
+          <h4>Start with</h4>
+          <a class="fit lift" href="#chronopaper"><svg class="icon3d" aria-hidden="true"><use href="#i-chrono"/></svg><span><strong>ChronoPaper</strong>Your work calendar and to-dos on a written day</span></a>
+          <a class="fit lift" href="#thoughtarc"><svg class="icon3d" aria-hidden="true"><use href="#i-thought"/></svg><span><strong>ThoughtArc</strong>Mind maps and strategy frameworks</span></a>
+        </div>
+      </div>
+
+      <div class="card persona" role="tabpanel" id="panel-planners" aria-labelledby="tab-planners" hidden>
+        <div class="persona-main">
+          <svg class="icon3d" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-planner"/></svg>
+          <div>
+            <h3>Your paper planner, with the calendar built in.</h3>
+            <p>Keep the method you trust: a daily page, a monthly spread, projects and goals. The difference is that your calendar and reminders fill themselves in.</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Daily, monthly, project and contact pages in a binder</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Goals that link to the tasks that move them</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Your day on iPhone when you're away from the desk</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fits">
+          <h4>Start with</h4>
+          <a class="fit lift" href="#chronopaper"><svg class="icon3d" aria-hidden="true"><use href="#i-chrono"/></svg><span><strong>ChronoPaper</strong>The day planner you write in</span></a>
+        </div>
+      </div>
+
+      <div class="card persona" role="tabpanel" id="panel-creatives" aria-labelledby="tab-creatives" hidden>
+        <div class="persona-main">
+          <svg class="icon3d" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-creative"/></svg>
+          <div>
+            <h3>Your story, your art and your score, in one project.</h3>
+            <p>Plan a book as scene cards, paint its illustrations in layers, storyboard a scene and write its theme tune, without switching apps.</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Pressure-sensitive brushes, layers and your own palettes</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Chapters, scene cards, characters and word goals</li>
+              <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Engraved scores with playback, PDF and MusicXML</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fits">
+          <h4>Start with</h4>
+          <a class="fit lift" href="#inkstave"><svg class="icon3d" aria-hidden="true"><use href="#i-ink"/></svg><span><strong>InkStave</strong>Write, draw and compose in one place</span></a>
+        </div>
+      </div>
     </section>
 
-    <section id="name" aria-labelledby="name-title">
-      <div class="name">
-        <p class="say" id="name-title">Stylumen <span>said sty-LOO-men</span></p>
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <div class="section-head">
+        <h2 id="apps-title">Three apps. One way of working.</h2>
+        <p>Each starts with a pen and a blank page, and each one is yours once you've bought it.</p>
+      </div>
+      <div class="apps">
+        <article class="card lift app chrono" id="chronopaper">
+          <svg class="icon3d" aria-hidden="true"><use href="#i-chrono"/></svg>
+          <h3>ChronoPaper</h3>
+          <p class="tag">The day planner you write in.</p>
+          <p>A dated page for every day, with A, B and C priorities, your calendar and reminders on the page, and goals that link to the tasks that move them.</p>
+          <ul class="chips"><li>Daily pages</li><li>Calendar and Reminders</li><li>Goals</li><li>Handwriting search</li></ul>
+          <div class="app-foot"><span>iPad, Mac and iPhone</span><span class="status">Coming 2027</span></div>
+        </article>
+        <article class="card lift app thought" id="thoughtarc">
+          <svg class="icon3d" aria-hidden="true"><use href="#i-thought"/></svg>
+          <h3>ThoughtArc</h3>
+          <p class="tag">Order your thoughts.</p>
+          <p>A mind map that keeps up with your typing, turns Pencil sketches into clean shapes, and starts from ready-made frameworks such as SWOT and OKRs.</p>
+          <ul class="chips"><li>Type-speed maps</li><li>40 shapes</li><li>Framework templates</li><li>PDF, SVG, Markdown</li></ul>
+          <div class="app-foot"><span>Mac and iPad</span><span class="status">Coming soon</span></div>
+        </article>
+        <article class="card lift app inkstave" id="inkstave">
+          <svg class="icon3d" aria-hidden="true"><use href="#i-ink"/></svg>
+          <h3>InkStave</h3>
+          <p class="tag">Write, draw and compose in one place.</p>
+          <p>One project holds your manuscript, your drawings and your scores. Everything saves as ordinary files you can open in other apps.</p>
+          <ul class="chips"><li>Scene cards</li><li>Layered brushes</li><li>Engraved scores</li><li>Procreate import</li></ul>
+          <div class="app-foot"><span>iPad and Mac</span><span class="status">In development</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="band">
+        <h2 id="why-title">Software that works for you.</h2>
+        <p class="sub">Productivity without the baggage. Four promises every Stylumen app keeps.</p>
+        <ul class="promise-grid">
+          <li><svg aria-hidden="true"><use href="#i-coins"/></svg><h3>Pay once</h3><p>One price per version, with optional upgrades. No subscription traps.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-pencil"/></svg><h3>No AI required</h3><p>Every feature works without AI services or the fees that come with them.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-unlock"/></svg><h3>No account</h3><p>Open the app and start. There's nothing to sign up for.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><h3>Yours to keep</h3><p>Your work stays on your devices and in your own iCloud, and works offline.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="name-title">
+      <div class="card name">
+        <p class="big" id="name-title">Stylumen<span class="say">said sty-LOO-men</span></p>
         <div>
-          <p>The name joins <em>stylus</em>, the pen, and <em>lumen</em>, Latin for light: the small light an idea gives off once it's written down.</p>
+          <p>The name joins <em>stylus</em>, the pen, and <em>lumen</em>, Latin for light: the small spark an idea gives off once it's written down.</p>
           <p>Stylumen is a small, independent studio. Every app is designed to feel at home on a tablet with a pen in your hand.</p>
         </div>
       </div>
@@ -116,5 +388,28 @@
     </nav>
   </footer>
 </div>
+
+<script>
+  // Persona picker: tabs with arrow-key support.
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.persona-tab'));
+    function show(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n) { e.preventDefault(); show(tabs[(i + n + tabs.length) % tabs.length], true); }
+      });
+    });
+  })();
+</script>
 </body>
 </html>
