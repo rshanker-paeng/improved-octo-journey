@@ -6,6 +6,16 @@
 <title>Stylumen: plan it, map it, make it</title>
 <meta name="description" content="Stylumen makes pen-first apps for iPad, Mac and iPhone: ChronoPaper for planning, ThoughtArc for mind maps, InkStave for writing, drawing and music. Pay once, no account, no AI required.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stylumen">
+<meta property="og:title" content="Stylumen: plan it, map it, make it">
+<meta property="og:description" content="Stylumen makes pen-first apps for iPad, Mac and iPhone: ChronoPaper for planning, ThoughtArc for mind maps, InkStave for writing, drawing and music. Pay once, no account, no AI required.">
+<meta property="og:image" content="https://stylumen.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -20,7 +30,6 @@
     <linearGradient id="g-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f09a1a"/></linearGradient>
     <linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f3d6a2"/></linearGradient>
     <linearGradient id="g-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6470b8"/><stop offset="1" stop-color="#262e66"/></linearGradient>
-    <linearGradient id="g-mark" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6a84ff"/><stop offset=".55" stop-color="#a97bff"/><stop offset="1" stop-color="#f2a93b"/></linearGradient>
     <radialGradient id="r-teal" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#b6fbec"/><stop offset=".5" stop-color="#19c3a6"/><stop offset="1" stop-color="#0a6670"/></radialGradient>
     <radialGradient id="r-amber" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff1c8"/><stop offset=".5" stop-color="#ffc25c"/><stop offset="1" stop-color="#c97d10"/></radialGradient>
     <radialGradient id="r-violet" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ebe0ff"/><stop offset=".5" stop-color="#a97bff"/><stop offset="1" stop-color="#5a2fc2"/></radialGradient>
@@ -29,45 +38,10 @@
   </defs>
 
   <!-- ChronoPaper: a planner block with rings, priorities and a tick -->
-  <symbol id="i-chrono" viewBox="0 0 120 120">
-    <ellipse cx="62" cy="108" rx="36" ry="6" fill="#151a30" opacity=".13"/>
-    <path d="M90 30 L100 22 V90 L90 100 Z" fill="url(#g-chrono-side)"/>
-    <path d="M22 30 L32 22 H100 L90 30 Z" fill="#b8c4ff"/>
-    <rect x="22" y="30" width="68" height="70" rx="8" fill="url(#g-chrono)"/>
-    <path d="M30 30 H82 A8 8 0 0 1 90 38 V46 H22 V38 A8 8 0 0 1 30 30 Z" fill="#17246e" opacity=".35"/>
-    <rect x="36" y="20" width="7" height="18" rx="3.5" fill="#eef1ff"/>
-    <rect x="69" y="20" width="7" height="18" rx="3.5" fill="#eef1ff"/>
-    <rect x="32" y="56" width="28" height="6" rx="3" fill="#fff" opacity=".92"/>
-    <rect x="32" y="69" width="36" height="6" rx="3" fill="#fff" opacity=".6"/>
-    <rect x="32" y="82" width="20" height="6" rx="3" fill="#fff" opacity=".6"/>
-    <circle cx="75" cy="59" r="7" fill="url(#g-amber)"/>
-    <path d="M60 88 l6 6 l13 -15" stroke="#ffd27a" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  </symbol>
 
   <!-- ThoughtArc: glossy idea spheres joined by arcs -->
-  <symbol id="i-thought" viewBox="0 0 120 120">
-    <ellipse cx="62" cy="109" rx="40" ry="6" fill="#151a30" opacity=".13"/>
-    <g stroke="#0e7c8a" stroke-width="5" fill="none" stroke-linecap="round">
-      <path d="M48 60 Q66 34 94 30"/><path d="M48 62 Q76 64 98 78"/><path d="M46 66 Q46 94 70 100"/>
-    </g>
-    <circle cx="46" cy="62" r="21" fill="url(#r-teal)"/>
-    <circle cx="95" cy="30" r="11" fill="url(#r-amber)"/>
-    <circle cx="99" cy="78" r="10" fill="url(#r-indigo)"/>
-    <circle cx="71" cy="100" r="8" fill="url(#r-violet)"/>
-  </symbol>
 
   <!-- InkStave: a fountain-pen nib over a music stave -->
-  <symbol id="i-ink" viewBox="0 0 120 120">
-    <ellipse cx="62" cy="110" rx="34" ry="5" fill="#151a30" opacity=".13"/>
-    <g stroke="#c9b8ff" stroke-width="2.5"><path d="M10 50 H110"/><path d="M10 59 H110"/><path d="M10 68 H110"/><path d="M10 77 H110"/><path d="M10 86 H110"/></g>
-    <ellipse cx="24" cy="82" rx="7" ry="5.5" transform="rotate(-20 24 82)" fill="url(#r-violet)"/>
-    <path d="M30.5 80 V54" stroke="#5a2fc2" stroke-width="3" stroke-linecap="round"/>
-    <path d="M98 12 L112 26 L68 90 L46 98 L54 76 Z" fill="url(#g-ink)"/>
-    <path d="M98 12 L105 19 L61 83 L54 76 Z" fill="#fff" opacity=".3"/>
-    <path d="M51 93 L79 56" stroke="#3b1e80" stroke-width="2.5" opacity=".55" stroke-linecap="round"/>
-    <circle cx="80" cy="54" r="4.5" fill="#3b1e80" opacity=".55"/>
-    <circle cx="47" cy="97" r="7" fill="url(#r-amber)"/>
-  </symbol>
 
   <!-- Students: a mortarboard with a tassel -->
   <symbol id="i-student" viewBox="0 0 120 120">
@@ -162,15 +136,11 @@
     <circle cx="12" cy="12" r="11" fill="url(#g-thought)"/>
     <path d="M7 12.5 l3 3 l7 -7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
-  <symbol id="i-mark" viewBox="0 0 40 40">
-    <path d="M5 30 C11 30 13 15 21 15 C26 15 25 23 21 23 C17 23 17 11 31 8" fill="none" stroke="url(#g-mark)" stroke-width="3.4" stroke-linecap="round"/>
-    <circle cx="33" cy="7" r="4" fill="url(#r-amber)"/>
-  </symbol>
 </svg>
 
 <div class="wrap">
   <header class="site-head">
-    <a class="wordmark" href="index.html" aria-label="Stylumen home"><svg aria-hidden="true"><use href="#i-mark"/></svg>Stylumen</a>
+    <a class="wordmark" href="index.html" aria-label="Stylumen home"><img src="img/stylumen-logo-96.png" alt="" width="48" height="48">Stylumen</a>
     <nav class="site-nav" aria-label="Main">
       <a href="#apps">Apps</a>
       <a href="#who">Who it's for</a>
@@ -258,8 +228,8 @@
         </div>
         <div class="fits">
           <h4>Start with</h4>
-          <a class="fit lift" href="#chronopaper"><svg class="icon3d" aria-hidden="true"><use href="#i-chrono"/></svg><span><strong>ChronoPaper</strong>Classes, assignments and notes on one page</span></a>
-          <a class="fit lift" href="#thoughtarc"><svg class="icon3d" aria-hidden="true"><use href="#i-thought"/></svg><span><strong>ThoughtArc</strong>Plan essays and revise topics as a map</span></a>
+          <a class="fit lift" href="#chronopaper"><img class="icon3d" src="img/chronopaper.png" alt="" width="120" height="120"><span><strong>ChronoPaper</strong>Classes, assignments and notes on one page</span></a>
+          <a class="fit lift" href="#thoughtarc"><img class="icon3d" src="img/thoughtarc.png" alt="" width="120" height="120"><span><strong>ThoughtArc</strong>Plan essays and revise topics as a map</span></a>
         </div>
       </div>
 
@@ -278,8 +248,8 @@
         </div>
         <div class="fits">
           <h4>Start with</h4>
-          <a class="fit lift" href="#chronopaper"><svg class="icon3d" aria-hidden="true"><use href="#i-chrono"/></svg><span><strong>ChronoPaper</strong>Your work calendar and to-dos on a written day</span></a>
-          <a class="fit lift" href="#thoughtarc"><svg class="icon3d" aria-hidden="true"><use href="#i-thought"/></svg><span><strong>ThoughtArc</strong>Mind maps and strategy frameworks</span></a>
+          <a class="fit lift" href="#chronopaper"><img class="icon3d" src="img/chronopaper.png" alt="" width="120" height="120"><span><strong>ChronoPaper</strong>Your work calendar and to-dos on a written day</span></a>
+          <a class="fit lift" href="#thoughtarc"><img class="icon3d" src="img/thoughtarc.png" alt="" width="120" height="120"><span><strong>ThoughtArc</strong>Mind maps and strategy frameworks</span></a>
         </div>
       </div>
 
@@ -298,7 +268,7 @@
         </div>
         <div class="fits">
           <h4>Start with</h4>
-          <a class="fit lift" href="#chronopaper"><svg class="icon3d" aria-hidden="true"><use href="#i-chrono"/></svg><span><strong>ChronoPaper</strong>The day planner you write in</span></a>
+          <a class="fit lift" href="#chronopaper"><img class="icon3d" src="img/chronopaper.png" alt="" width="120" height="120"><span><strong>ChronoPaper</strong>The day planner you write in</span></a>
         </div>
       </div>
 
@@ -317,7 +287,7 @@
         </div>
         <div class="fits">
           <h4>Start with</h4>
-          <a class="fit lift" href="#inkstave"><svg class="icon3d" aria-hidden="true"><use href="#i-ink"/></svg><span><strong>InkStave</strong>Write, draw and compose in one place</span></a>
+          <a class="fit lift" href="#inkstave"><img class="icon3d" src="img/inkstave.png" alt="" width="120" height="120"><span><strong>InkStave</strong>Write, draw and compose in one place</span></a>
         </div>
       </div>
     </section>
@@ -329,7 +299,7 @@
       </div>
       <div class="apps">
         <article class="card lift app chrono" id="chronopaper">
-          <svg class="icon3d" aria-hidden="true"><use href="#i-chrono"/></svg>
+          <img class="icon3d" src="img/chronopaper.png" alt="" width="120" height="120">
           <h3>ChronoPaper</h3>
           <p class="tag">The day planner you write in.</p>
           <p>A dated page for every day, with A, B and C priorities, your calendar and reminders on the page, and goals that link to the tasks that move them.</p>
@@ -337,7 +307,7 @@
           <div class="app-foot"><span>iPad, Mac and iPhone</span><span class="status">Coming 2027</span></div>
         </article>
         <article class="card lift app thought" id="thoughtarc">
-          <svg class="icon3d" aria-hidden="true"><use href="#i-thought"/></svg>
+          <img class="icon3d" src="img/thoughtarc.png" alt="" width="120" height="120">
           <h3>ThoughtArc</h3>
           <p class="tag">Order your thoughts.</p>
           <p>A mind map that keeps up with your typing, turns Pencil sketches into clean shapes, and starts from ready-made frameworks such as SWOT and OKRs.</p>
@@ -345,7 +315,7 @@
           <div class="app-foot"><span>Mac and iPad</span><span class="status">Coming soon</span></div>
         </article>
         <article class="card lift app inkstave" id="inkstave">
-          <svg class="icon3d" aria-hidden="true"><use href="#i-ink"/></svg>
+          <img class="icon3d" src="img/inkstave.png" alt="" width="120" height="120">
           <h3>InkStave</h3>
           <p class="tag">Write, draw and compose in one place.</p>
           <p>One project holds your manuscript, your drawings and your scores. Everything saves as ordinary files you can open in other apps.</p>
