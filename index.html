@@ -132,6 +132,25 @@
     <circle cx="94" cy="26" r="8" fill="url(#r-amber)"/>
   </symbol>
 
+  <!-- No unnecessary complexity: one clean sheet with a single line -->
+  <symbol id="i-sheet" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="32" ry="5" fill="#000" opacity=".2"/>
+    <path d="M88 26 L96 20 V94 L88 100 Z" fill="#c98a2b"/>
+    <path d="M32 26 L40 20 H96 L88 26 Z" fill="#fff8ea"/>
+    <rect x="32" y="26" width="56" height="74" rx="6" fill="url(#g-paper)"/>
+    <path d="M44 56 H76" stroke="#2b3fb8" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="80" cy="56" r="6" fill="url(#r-amber)"/>
+  </symbol>
+
+  <!-- Built for people: a heart with the spark -->
+  <symbol id="i-heart" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="108" rx="32" ry="5" fill="#000" opacity=".2"/>
+    <path d="M60 98 C30 78 14 62 14 44 C14 30 25 20 38 20 C48 20 56 26 60 34 C64 26 72 20 82 20 C95 20 106 30 106 44 C106 62 90 78 60 98 Z" fill="url(#g-ink)"/>
+    <path d="M60 98 C90 78 106 62 106 44 C106 30 95 20 82 20 C72 20 64 26 60 34 Z" fill="#3b1e80" opacity=".22"/>
+    <ellipse cx="38" cy="38" rx="12" ry="7" fill="#fff" opacity=".3" transform="rotate(-30 38 38)"/>
+    <circle cx="96" cy="24" r="8" fill="url(#r-amber)"/>
+  </symbol>
+
   <symbol id="i-tick" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="11" fill="url(#g-thought)"/>
     <path d="M7 12.5 l3 3 l7 -7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -327,13 +346,14 @@
 
     <section class="section" id="why" aria-labelledby="why-title">
       <div class="band">
-        <h2 id="why-title">Software that works for you.</h2>
-        <p class="sub">Productivity without the baggage. Four promises every Stylumen app keeps.</p>
+        <h2 id="why-title">Software should make life easier, not more expensive.</h2>
+        <p class="sub">That's the idea behind every Stylumen app, and these five principles are how we keep to it.</p>
         <ul class="promise-grid">
-          <li><svg aria-hidden="true"><use href="#i-coins"/></svg><h3>Pay once</h3><p>One price per version, with optional upgrades. No subscription traps.</p></li>
-          <li><svg aria-hidden="true"><use href="#i-pencil"/></svg><h3>No AI required</h3><p>Every feature works without AI services or the fees that come with them.</p></li>
-          <li><svg aria-hidden="true"><use href="#i-unlock"/></svg><h3>No account</h3><p>Open the app and start. There's nothing to sign up for.</p></li>
-          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><h3>Yours to keep</h3><p>Your work stays on your devices and in your own iCloud, and works offline.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-coins"/></svg><h3>Buy it. Own it. Use it.</h3><p>Pay once and the licence is yours to keep. Your work stays on your devices and in your own iCloud, and works offline.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-unlock"/></svg><h3>No forced subscriptions</h3><p>Every app works in full on a one-time purchase. If we ever offer a subscription, it's your choice, never a condition.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-pencil"/></svg><h3>No AI dependency</h3><p>Every feature works without AI services or the fees that come with them. Where AI is offered, using it is up to you.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-sheet"/></svg><h3>No unnecessary complexity</h3><p>Open the app and start. No account to create, no setup to wade through, just the tools you need.</p></li>
+          <li><svg aria-hidden="true"><use href="#i-heart"/></svg><h3>Built for people</h3><p>Our apps are built around the people who use them, not around revenue extraction. No upsell nags, no lock-in, no tracking.</p></li>
         </ul>
       </div>
     </section>
