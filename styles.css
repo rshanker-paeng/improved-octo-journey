@@ -1,6 +1,6 @@
 /* Stylumen — site styles.
    Layout: a punchy hero with a tilted tablet scene, a persona picker, three app cards,
-   a dark promise band. Icons are inline SVG with gradient faces and a soft drop shadow.
+   a dark philosophy band (five principles). Icons are inline SVG with gradient faces and a soft drop shadow.
    Fonts are self-hosted (SIL Open Font License), so the site makes no third-party requests. */
 @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
@@ -181,13 +181,18 @@ p { margin: 0; }
 
 /* Promise band */
 .band { border-radius: 32px; color: #eef0f8; padding: clamp(2rem, 5vw, 4rem); background: radial-gradient(700px 320px at 88% 0%, rgba(242,169,59,.28), rgba(242,169,59,0) 60%), radial-gradient(600px 300px at 0% 100%, rgba(139,92,246,.3), rgba(139,92,246,0) 60%), linear-gradient(135deg, #252b52 0%, #141830 60%, #0d1022 100%); box-shadow: 0 50px 80px -40px rgba(13,16,34,.8); }
-.band h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.02; max-width: 30rem; }
+.band h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.02; max-width: 48rem; }
 .band .sub { color: #b9bfd8; margin-top: 0.9rem; max-width: 34rem; font-size: 1.1rem; }
-.promise-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.promise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
 .promise-grid li { padding: 1.4rem; border-radius: 20px; background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(255,255,255,.07); }
 .promise-grid svg { width: 4.25rem; height: 4.25rem; margin-bottom: 0.9rem; filter: drop-shadow(0 12px 14px rgba(0,0,0,.45)); }
-.promise-grid h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.promise-grid h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: 0.4rem; }
 .promise-grid p { color: #b9bfd8; font-size: 0.98rem; }
+/* Five principles: a 2x2 grid, with the AI foundation as a wide box underneath */
+.promise-grid li.wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.25rem; align-items: center; }
+.promise-grid li.wide svg { grid-row: span 2; margin-bottom: 0; }
+.promise-grid li.wide h3 { align-self: end; }
+.promise-grid li.wide p { align-self: start; max-width: 44rem; }
 
 /* The name */
 .name { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem 2rem; align-items: center; padding: clamp(1.5rem, 4vw, 2.5rem); }
@@ -219,6 +224,8 @@ p { margin: 0; }
 @media (max-width: 560px) {
   .persona-main { grid-template-columns: 1fr; }
   .promise-grid { grid-template-columns: 1fr; }
+  .promise-grid li.wide { display: block; }
+  .promise-grid li.wide svg { margin-bottom: 0.9rem; }
   .name { grid-template-columns: 1fr; }
   .site-nav .btn { display: none; }
 }
