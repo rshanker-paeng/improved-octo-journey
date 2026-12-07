@@ -7,7 +7,7 @@
 - Build and test: no build step; check pages at phone and desktop widths with Playwright before merging
 - Analytics: none
 - Content (for content-intake): not used
-- App-specific rules: privacy.html is a draft until reviewed; keep light and dark modes following the visitor's system setting; brand assets come from ~/Desktop/Stylumen/Brand
+- App-specific rules: privacy.html is live (since 7 Dec 2026), so keep it accurate for every app; keep light and dark modes following the visitor's system setting; brand assets come from ~/Desktop/Stylumen/Brand
 
 # Working in this repo
 
