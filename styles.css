@@ -229,3 +229,17 @@ p { margin: 0; }
   .name { grid-template-columns: 1fr; }
   .site-nav .btn { display: none; }
 }
+
+/* Coming soon and file format */
+:root { --cook: #d9482f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cook: #ff8a6b; } }
+:root[data-theme="dark"] { --cook: #ff8a6b; }
+.section-head.coming { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.section-head.coming h3 { font-size: 1.6rem; }
+.apps-soon { grid-template-columns: minmax(0, 1fr); }
+.app.cook .tag { color: var(--cook); }
+.cook .status { background: linear-gradient(180deg, #ffb36b, #d9482f); }
+.formats { margin-top: clamp(1.5rem, 4vw, 2.5rem); padding: 1.6rem 1.6rem 1.4rem; }
+.formats h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.formats p { color: var(--muted); max-width: 52rem; margin: 0; }
+.formats code { font-size: 0.92em; padding: 0.1rem 0.35rem; border-radius: 6px; background: var(--bg); box-shadow: 0 0 0 1px var(--rule); }
