@@ -243,3 +243,10 @@ p { margin: 0; }
 .formats h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
 .formats p { color: var(--muted); max-width: 52rem; margin: 0; }
 .formats code { font-size: 0.92em; padding: 0.1rem 0.35rem; border-radius: 6px; background: var(--bg); box-shadow: 0 0 0 1px var(--rule); }
+:root { --fret: #7c4ddb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fret: #c4a8ff; } }
+:root[data-theme="dark"] { --fret: #c4a8ff; }
+.apps-soon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.app.fret .tag { color: var(--fret); }
+.fret .status { background: linear-gradient(180deg, #a97bff, #e0677a); }
+@media (max-width: 860px) { .apps-soon { grid-template-columns: 1fr; max-width: 40rem; } }
