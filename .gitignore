@@ -1,0 +1,6 @@
+# Only files the site serves belong in this public repo.
+# Agent setup and internal notes are kept privately.
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.DS_Store
